@@ -13,13 +13,13 @@
   --color-neutral-0: #FFFFFF;
   --color-neutral-900: #05060A;
   --color-neutral-800: #0B0F1A;
-  --color-brand-primary: #D4AF37;
-  /* Metallic Gold */
-  --color-brand-secondary: #AA8C2C;
-  /* Darker Gold */
-  --color-accent-pink: #FFD700;
-  /* Bright Gold Accent */
-  --color-accent-gold: #FFC857;
+  --color-brand-primary: #00E5FF;
+  /* Cyan */
+  --color-brand-secondary: #2979FF;
+  /* Blue */
+  --color-accent-pink: #00B0FF;
+  /* Light Blue Accent */
+  --color-accent-gold: #448AFF;
   --color-success: #29D391;
   --color-warning: #FFB020;
   --color-danger: #FF5A5A;
@@ -75,16 +75,16 @@
   --popover: #0B0F1A;
   --popover-foreground: #FFFFFF;
 
-  --primary: #D4AF37;
+  --primary: #00E5FF;
   --primary-foreground: #05060A;
 
-  --secondary: #AA8C2C;
+  --secondary: #2979FF;
   --secondary-foreground: #FFFFFF;
 
   --muted: #0B0F1A;
   --muted-foreground: #A1A1AA;
 
-  --accent: #241B6B;
+  --accent: #2979FF;
   --accent-foreground: #FFFFFF;
 
   --destructive: #FF5A5A;
@@ -92,22 +92,22 @@
 
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: #D4AF37;
+  --ring: #00E5FF;
 
-  --chart-1: #D4AF37;
-  --chart-2: #AA8C2C;
-  --chart-3: #FFD700;
-  --chart-4: #FFC857;
+  --chart-1: #00E5FF;
+  --chart-2: #2979FF;
+  --chart-3: #00B0FF;
+  --chart-4: #448AFF;
   --chart-5: #29D391;
 
   --sidebar: #05060A;
   --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: #D4AF37;
+  --sidebar-primary: #00E5FF;
   --sidebar-primary-foreground: #05060A;
   --sidebar-accent: #0B0F1A;
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #D4AF37;
+  --sidebar-ring: #00E5FF;
 }
 
 /* Force dark mode styles as default since the brand is dark */
@@ -118,19 +118,19 @@
   --card-foreground: #FFFFFF;
   --popover: #0B0F1A;
   --popover-foreground: #FFFFFF;
-  --primary: #D4AF37;
+  --primary: #00E5FF;
   --primary-foreground: #05060A;
-  --secondary: #AA8C2C;
+  --secondary: #2979FF;
   --secondary-foreground: #FFFFFF;
   --muted: #0B0F1A;
   --muted-foreground: #A1A1AA;
-  --accent: #241B6B;
+  --accent: #2979FF;
   --accent-foreground: #FFFFFF;
   --destructive: #FF5A5A;
   --destructive-foreground: #FFFFFF;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: #D4AF37;
+  --ring: #00E5FF;
 }
 
 @layer base {
@@ -141,8 +141,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 80% 10%, rgba(170, 140, 44, 0.1) 0%, transparent 40%);
+      radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 10%, rgba(41, 121, 255, 0.1) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
@@ -161,6 +161,6 @@
   }
 
   .text-glow {
-    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
   }
 }

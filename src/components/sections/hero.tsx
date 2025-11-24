@@ -2,8 +2,11 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { GlassButton } from "@/components/ui/glass-button";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { ShaderAnimation } from "@/components/ui/shader-animation";
 import { useRef } from "react";
+import Link from "next/link";
+import { scrollToSection } from "@/lib/utils/scroll-utils";
 
 export function Hero() {
     const ref = useRef(null);
@@ -14,6 +17,10 @@ export function Hero() {
 
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+    const handleShowreelClick = () => {
+        scrollToSection("showreel");
+    };
 
     return (
         <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -34,10 +41,10 @@ export function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 >
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/50">
-                        I turn raw footage <br />
-                        into <span className="text-brand-primary text-glow">stories that sell.</span>
-                    </h1>
+                    <TextReveal
+                        text="Crafting Visual Stories That Defy Gravity"
+                        className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 leading-tight justify-center"
+                    />
                 </motion.div>
 
                 <motion.p
@@ -55,12 +62,18 @@ export function Hero() {
                     transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
-                    <GlassButton size="lg" className="w-full sm:w-auto">
+                    <GlassButton
+                        size="lg"
+                        className="w-full sm:w-auto"
+                        onClick={handleShowreelClick}
+                    >
                         Watch Showreel
                     </GlassButton>
-                    <GlassButton variant="outline" size="lg" className="w-full sm:w-auto">
-                        See My Work
-                    </GlassButton>
+                    <Link href="/work" className="w-full sm:w-auto">
+                        <GlassButton variant="outline" size="lg" className="w-full">
+                            See My Work
+                        </GlassButton>
+                    </Link>
                 </motion.div>
             </motion.div>
 
@@ -78,6 +91,6 @@ export function Hero() {
                     className="w-px h-12 bg-gradient-to-b from-brand-primary to-transparent"
                 />
             </motion.div>
-        </section>
+        </section >
     );
 }

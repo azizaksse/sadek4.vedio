@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Instagram, Youtube, Linkedin } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
+import { SiTiktok } from "react-icons/si";
 
 export function Footer() {
     return (
@@ -27,41 +28,29 @@ export function Footer() {
 
                     <div>
                         <h3 className="text-white font-semibold mb-4">Socials</h3>
-                        <div className="flex gap-4">
+                        <div className="flex gap-6">
                             <a
                                 href="https://www.instagram.com/sadek4ve?igsh=aGh2bjRtdWtoN2pt"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-neutral-400 hover:text-brand-primary transition-colors"
+                                className="text-neutral-400 hover:text-brand-primary transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]"
                             >
-                                <Instagram size={20} />
+                                <Instagram size={24} />
                             </a>
                             <a
                                 href="https://www.tiktok.com/@sadek4ve"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-neutral-400 hover:text-brand-primary transition-colors"
+                                className="text-neutral-400 hover:text-brand-primary transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]"
                             >
-                                {/* Custom TikTok Icon since Lucide doesn't have one */}
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="20"
-                                    height="20"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    className="lucide lucide-music-2"
-                                >
-                                    <path d="M9 18V5l12-2v13" />
-                                    <circle cx="6" cy="18" r="3" />
-                                    <circle cx="18" cy="16" r="3" />
-                                </svg>
+                                <SiTiktok size={22} />
                             </a>
-                            <a href="#" className="text-neutral-400 hover:text-brand-primary transition-colors"><Youtube size={20} /></a>
-                            <a href="#" className="text-neutral-400 hover:text-brand-primary transition-colors"><Linkedin size={20} /></a>
+                            <a
+                                href="#"
+                                className="text-neutral-400 hover:text-brand-primary transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]"
+                            >
+                                <Youtube size={26} />
+                            </a>
                         </div>
                     </div>
                 </div>

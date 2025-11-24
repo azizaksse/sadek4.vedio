@@ -2,7 +2,8 @@
 
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlassButton } from "@/components/ui/glass-button";
-import { Mail, Phone, MapPin, Instagram, Youtube, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Youtube } from "lucide-react";
+import { SiTiktok } from "react-icons/si";
 
 export default function ContactPage() {
     return (
@@ -57,7 +58,7 @@ export default function ContactPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10">
+                                    <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10 hover:text-brand-primary hover:scale-110 hover:shadow-[0_0_15px_rgba(0,229,255,0.5)] transition-all duration-300">
                                         <Instagram size={20} />
                                     </GlassButton>
                                 </a>
@@ -66,30 +67,15 @@ export default function ContactPage() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="20"
-                                            height="20"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <path d="M9 18V5l12-2v13" />
-                                            <circle cx="6" cy="18" r="3" />
-                                            <circle cx="18" cy="16" r="3" />
-                                        </svg>
+                                    <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10 hover:text-brand-primary hover:scale-110 hover:shadow-[0_0_15px_rgba(0,229,255,0.5)] transition-all duration-300">
+                                        <SiTiktok size={20} />
                                     </GlassButton>
                                 </a>
-                                <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10">
-                                    <Youtube size={20} />
-                                </GlassButton>
-                                <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10">
-                                    <Linkedin size={20} />
-                                </GlassButton>
+                                <a href="#" target="_blank" rel="noopener noreferrer">
+                                    <GlassButton variant="ghost" size="sm" className="w-12 h-12 p-0 rounded-full border border-white/10 hover:text-brand-primary hover:scale-110 hover:shadow-[0_0_15px_rgba(0,229,255,0.5)] transition-all duration-300">
+                                        <Youtube size={20} />
+                                    </GlassButton>
+                                </a>
                             </div>
                         </div>
                     </div>

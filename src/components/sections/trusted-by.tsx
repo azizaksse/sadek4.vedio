@@ -1,41 +1,18 @@
 "use client";
 
+import { InfiniteSlider } from "@/components/ui/infinite-slider";
+import { Youtube, Instagram, Facebook, Twitter, Linkedin, Twitch } from "lucide-react";
+import { SiTiktok, SiVimeo } from "react-icons/si";
 
-import { LogoCloud } from "@/components/ui/logo-cloud";
-
-const logos = [
-    {
-        src: "https://svgl.app/library/nvidia-wordmark-light.svg",
-        alt: "Nvidia Logo",
-    },
-    {
-        src: "https://svgl.app/library/supabase_wordmark_light.svg",
-        alt: "Supabase Logo",
-    },
-    {
-        src: "https://svgl.app/library/openai_wordmark_light.svg",
-        alt: "OpenAI Logo",
-    },
-    {
-        src: "https://svgl.app/library/turso-wordmark-light.svg",
-        alt: "Turso Logo",
-    },
-    {
-        src: "https://svgl.app/library/vercel_wordmark.svg",
-        alt: "Vercel Logo",
-    },
-    {
-        src: "https://svgl.app/library/github_wordmark_light.svg",
-        alt: "GitHub Logo",
-    },
-    {
-        src: "https://svgl.app/library/claude-ai-wordmark-icon_light.svg",
-        alt: "Claude AI Logo",
-    },
-    {
-        src: "https://svgl.app/library/clerk-wordmark-light.svg",
-        alt: "Clerk Logo",
-    },
+const socialIcons = [
+    { Icon: Youtube, name: "YouTube" },
+    { Icon: Instagram, name: "Instagram" },
+    { Icon: SiTiktok, name: "TikTok" },
+    { Icon: Facebook, name: "Facebook" },
+    { Icon: Twitter, name: "Twitter" },
+    { Icon: Linkedin, name: "LinkedIn" },
+    { Icon: Twitch, name: "Twitch" },
+    { Icon: SiVimeo, name: "Vimeo" },
 ];
 
 export function TrustedBy() {
@@ -52,7 +29,21 @@ export function TrustedBy() {
 
                 <div className="mx-auto my-5 h-px max-w-sm bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent" />
 
-                <LogoCloud logos={logos} />
+                <div className="overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black,transparent)]">
+                    <InfiniteSlider gap={42} reverse duration={25} durationOnHover={50}>
+                        {socialIcons.map(({ Icon, name }) => (
+                            <div
+                                key={name}
+                                className="flex items-center gap-3 pointer-events-none select-none opacity-70 hover:opacity-100 transition-opacity"
+                            >
+                                <Icon className="h-8 w-8 md:h-10 md:w-10 text-white" />
+                                <span className="text-white font-medium text-lg md:text-xl whitespace-nowrap">
+                                    {name}
+                                </span>
+                            </div>
+                        ))}
+                    </InfiniteSlider>
+                </div>
 
                 <div className="mt-5 h-px bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent" />
             </div>

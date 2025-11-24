@@ -60,9 +60,11 @@ export function Navbar() {
 
                         {/* CTA & Mobile Toggle */}
                         <div className="flex items-center gap-4">
-                            <GlassButton size="sm" className="hidden md:inline-flex">
-                                Book a Call
-                            </GlassButton>
+                            <Link href="/contact" className="hidden md:inline-flex">
+                                <GlassButton size="sm">
+                                    Book a Call
+                                </GlassButton>
+                            </Link>
 
                             <button
                                 className="md:hidden text-white"
@@ -98,7 +100,9 @@ export function Navbar() {
                                     {link.name}
                                 </Link>
                             ))}
-                            <GlassButton className="w-full mt-4">Book a Call</GlassButton>
+                            <Link href="/contact" className="w-full">
+                                <GlassButton className="w-full mt-4">Book a Call</GlassButton>
+                            </Link>
                         </div>
                     </motion.div>
                 )}

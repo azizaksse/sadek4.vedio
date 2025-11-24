@@ -4,6 +4,7 @@ import { GlassButton } from "@/components/ui/glass-button";
 import { ArrowLeft, Play } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { VideoPlayer } from "@/components/ui/video-player";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -43,15 +44,20 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     </div>
                 </div>
 
-                {/* Video Player Placeholder */}
+                {/* Video Player */}
                 <GlassCard className="aspect-video w-full mb-16 flex items-center justify-center relative overflow-hidden group">
                     <div className="absolute inset-0 bg-neutral-900" />
-                    <div className="relative z-10 flex flex-col items-center gap-4">
-                        <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_40px_-10px_rgba(122,92,255,0.3)] group-hover:scale-110 transition-transform duration-300 cursor-pointer">
-                            <Play className="w-8 h-8 text-white fill-white ml-1" />
+
+                    {project.video ? (
+                        <VideoPlayer src={project.video} poster={project.image} />
+                    ) : (
+                        <div className="relative z-10 flex flex-col items-center gap-4">
+                            <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_40px_-10px_rgba(0,229,255,0.3)]">
+                                <Play className="w-8 h-8 text-neutral-500 ml-1" />
+                            </div>
+                            <p className="text-neutral-500">Video not available</p>
                         </div>
-                        <p className="text-neutral-500">Play Case Study Video</p>
-                    </div>
+                    )}
                 </GlassCard>
 
                 {/* Content */}

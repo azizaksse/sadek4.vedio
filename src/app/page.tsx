@@ -8,13 +8,13 @@ import { PricingTeaser } from "@/components/sections/pricing-teaser";
 import { CTA } from "@/components/sections/cta";
 
 import { TrustedBy } from "@/components/sections/trusted-by";
+import { HeroScrollDemo } from "@/components/sections/hero-scroll-demo";
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-0">
       <Hero />
       <TrustedBy />
-      <Showreel />
       <Services />
       <FeaturedWork />
       <Process />

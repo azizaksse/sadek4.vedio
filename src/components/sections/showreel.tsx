@@ -6,13 +6,12 @@ import { GlassCard } from "@/components/ui/glass-card";
 
 export function Showreel() {
     return (
-        <section className="py-20 px-6 relative z-20">
+        <section className="py-20 px-6 relative z-20" id="showreel">
             <div className="container mx-auto">
                 <GlassCard className="aspect-video w-full max-w-5xl mx-auto flex items-center justify-center group cursor-pointer overflow-hidden relative">
-                    {/* Placeholder Background */}
+                    {/* Background */}
                     <div className="absolute inset-0 bg-neutral-900 flex items-center justify-center">
                         <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 opacity-50" />
-                        <p className="text-neutral-600 font-medium">Showreel Placeholder (YouTube/Vimeo)</p>
                     </div>
 
                     {/* Play Button */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GlassCard } from "@/components/ui/glass-card";
 import { projects } from "@/lib/data/projects";
@@ -11,9 +11,28 @@ const categories = ["All", "Ads", "Reels", "YouTube", "Events", "Motion Graphics
 export default function WorkPage() {
     const [activeCategory, setActiveCategory] = useState("All");
 
-    const filteredProjects = activeCategory === "All"
-        ? projects
-        : projects.filter(p => p.category === activeCategory || p.tags.includes(activeCategory));
+    // Adjust video playback speed on scroll
+    useEffect(() => {
+        const handleScroll = () => {
+            const videos = document.querySelectorAll<HTMLVideoElement>("video");
+            videos.forEach((video) => {
+                video.playbackRate = 1.25;
+            });
+        };
+        // Set initial speed
+        handleScroll();
+        window.addEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
+
+    const filteredProjects =
+        activeCategory === "All"
+            ? projects
+            : projects.filter(
+                (p) => p.category === activeCategory || p.tags.includes(activeCategory)
+            );
 
     return (
         <div className="min-h-screen py-24 px-6">
@@ -42,10 +61,7 @@ export default function WorkPage() {
                 </div>
 
                 {/* Grid */}
-                <motion.div
-                    layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                >
+                <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <AnimatePresence>
                         {filteredProjects.map((project) => (
                             <motion.div
@@ -54,16 +70,12 @@ export default function WorkPage() {
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3 }}
                             >
                                 <Link href={`/work/${project.slug}`}>
-                                    <GlassCard
-                                        className="group cursor-pointer overflow-hidden h-full"
-                                        hoverEffect
-                                    >
+                                    <GlassCard className="h-full group cursor-pointer overflow-hidden" hoverEffect>
+                                        {/* Media Container */}
                                         <div className="aspect-video bg-neutral-800 relative overflow-hidden">
                                             <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 to-transparent opacity-60 z-10 pointer-events-none" />
-
                                             {project.video ? (
                                                 <video
                                                     src={project.video}
@@ -72,21 +84,25 @@ export default function WorkPage() {
                                                     loop
                                                     playsInline
                                                     autoPlay
+                                                    ref={(el) => {
+                                                        if (el) el.playbackRate = 1.25;
+                                                    }}
                                                 />
                                             ) : (
                                                 <div className="absolute inset-0 bg-neutral-800 flex items-center justify-center text-neutral-600">
-                                                    {project.title} Image
+                                                    {project.title}
                                                 </div>
                                             )}
 
+                                            {/* Overlay */}
                                             <div className="absolute inset-0 bg-brand-primary/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center pointer-events-none">
                                                 <span className="text-white font-bold text-lg border border-white/20 px-6 py-2 rounded-full bg-white/10">
-                                                    View Case Study
+                                                    View Project
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <div className="p-6">
+                                        <div className="p-6 relative z-10">
                                             <div className="flex justify-between items-start mb-2">
                                                 <span className="text-xs font-medium text-brand-secondary uppercase tracking-wider">
                                                     {project.category}
@@ -95,22 +111,23 @@ export default function WorkPage() {
                                             <h3 className="text-xl font-bold text-white mb-2 group-hover:text-brand-primary transition-colors">
                                                 {project.title}
                                             </h3>
-                                            <p className="text-neutral-400 text-sm mb-4">
-                                                {project.metric}
-                                            </p>
+                                            <p className="text-neutral-400 text-sm mb-4">{project.metric}</p>
                                             <div className="flex flex-wrap gap-2">
-                                                {project.tags.map(tag => (
-                                                    <span key={tag} className="text-xs text-neutral-500 bg-white/5 px-2 py-1 rounded">#{tag}</span>
+                                                {project.tags.map((tag) => (
+                                                    <span key={tag} className="text-xs text-neutral-500 bg-white/5 px-2 py-1 rounded">
+                                                        #{tag}
+                                                    </span>
                                                 ))}
                                             </div>
                                         </div>
-                                    </GlassCard>
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </motion.div>
-            </div>
-        </div>
+                                    </GlassCard >
+                                </Link >
+                            </motion.div >
+                        ))
+                        }
+                    </AnimatePresence >
+                </motion.div >
+            </div >
+        </div >
     );
 }
